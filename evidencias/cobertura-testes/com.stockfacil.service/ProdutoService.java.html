@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProdutoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">stock-facil</a> &gt; <a href="index.source.html" class="el_package">com.stockfacil.service</a> &gt; <span class="el_source">ProdutoService.java</span></div><h1>ProdutoService.java</h1><pre class="source lang-java linenums">package com.stockfacil.service;
+import com.stockfacil.dto.*;
+import com.stockfacil.model.Produto;
+import com.stockfacil.repository.ProdutoRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Sort;
+import java.util.List;
+import java.math.BigDecimal;
+@Service
+@Transactional(readOnly=true)
+public class ProdutoService {
+    private final ProdutoRepository repositorio;
+<span class="fc" id="L16">    public ProdutoService(ProdutoRepository repositorio){this.repositorio=repositorio;}</span>
+<span class="fc" id="L17">    @Transactional public Produto cadastrar(ProdutoDTO dados){return repositorio.save(new Produto(dados));}</span>
+<span class="fc" id="L18">    public List&lt;Produto&gt; listar(){return repositorio.findAll(Sort.by(&quot;id&quot;));}</span>
+<span class="fc" id="L19">    public Produto consultar(Long id){return repositorio.findById(id).orElseThrow(()-&gt;naoEncontrado(id));}</span>
+<span class="fc" id="L20">    private ResponseStatusException naoEncontrado(Long id){return new ResponseStatusException(HttpStatus.NOT_FOUND,&quot;Produto não encontrado: &quot;+id);}</span>
+<span class="pc" id="L21">    private Produto bloquear(Long id){return repositorio.buscarParaAlteracao(id).orElseThrow(()-&gt;naoEncontrado(id));}</span>
+<span class="fc" id="L22">    @Transactional public Produto atualizar(Long id, ProdutoDTO dados){Produto p=bloquear(id); p.atualizar(dados); return repositorio.save(p);}</span>
+<span class="fc" id="L23">    @Transactional public void excluir(Long id){repositorio.delete(bloquear(id));}</span>
+    @Transactional public Produto movimentar(Long id, int quantidade, boolean entrada){
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if(quantidade&lt;=0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,&quot;Quantidade deve ser positiva&quot;);</span>
+<span class="fc" id="L26">        Produto p=bloquear(id);</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        long saldo=(long)p.getQuantidade()+(entrada ? quantidade : -quantidade);</span>
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if(saldo&lt;0) throw new ResponseStatusException(HttpStatus.CONFLICT,&quot;Estoque insuficiente&quot;);</span>
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        if(saldo&gt;Integer.MAX_VALUE) throw new ResponseStatusException(HttpStatus.CONFLICT,&quot;Limite de estoque excedido&quot;);</span>
+<span class="fc" id="L30">        p.setQuantidade((int)saldo); return repositorio.save(p);</span>
+    }
+<span class="fc bfc" id="L32" title="All 2 branches covered.">    public List&lt;Produto&gt; alertas(){return listar().stream().filter(p-&gt;!p.getStatusEstoque().equals(&quot;ADEQUADO&quot;)).toList();}</span>
+    public ResumoEstoqueDTO resumo(){
+<span class="fc" id="L34">        List&lt;Produto&gt; produtos=listar();</span>
+<span class="fc" id="L35">        long unidades=0, baixos=0, esgotados=0;</span>
+<span class="fc" id="L36">        BigDecimal total=BigDecimal.ZERO.setScale(2);</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        for(Produto p:produtos){</span>
+<span class="fc" id="L38">            unidades+=p.getQuantidade();</span>
+<span class="fc" id="L39">            total=total.add(p.getPreco().multiply(BigDecimal.valueOf(p.getQuantidade())));</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">            if(p.getQuantidade()==0) esgotados++;</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">            else if(p.getQuantidade()&lt;=p.getEstoqueMinimo()) baixos++;</span>
+<span class="fc" id="L42">        }</span>
+<span class="fc" id="L43">        return new ResumoEstoqueDTO(produtos.size(),unidades,baixos,esgotados,total);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

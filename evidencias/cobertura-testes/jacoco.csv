@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+stock-facil,com.stockfacil,StockFacilApplication,5,3,0,0,1,1,1,1,1,1
+stock-facil,com.stockfacil.exception,TratadorErros,2,41,1,1,0,5,1,4,0,4
+stock-facil,com.stockfacil.controller,ProdutoController,0,57,0,0,0,8,0,8,0,8
+stock-facil,com.stockfacil.controller,EstoqueController,0,14,0,0,0,3,0,3,0,3
+stock-facil,com.stockfacil.dto,MovimentacaoDTO,0,6,0,0,0,1,0,1,0,1
+stock-facil,com.stockfacil.dto,ProdutoDTO,0,21,0,0,0,1,0,1,0,1
+stock-facil,com.stockfacil.dto,ResumoEstoqueDTO,0,18,0,0,0,1,0,1,0,1
+stock-facil,com.stockfacil.model,Produto,0,76,0,4,0,15,0,14,0,12
+stock-facil,com.stockfacil.service,ProdutoService,4,222,0,16,0,25,1,21,1,13

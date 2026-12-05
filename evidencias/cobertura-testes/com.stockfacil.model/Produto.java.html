@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Produto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">stock-facil</a> &gt; <a href="index.source.html" class="el_package">com.stockfacil.model</a> &gt; <span class="el_source">Produto.java</span></div><h1>Produto.java</h1><pre class="source lang-java linenums">package com.stockfacil.model;
+import com.stockfacil.dto.ProdutoDTO;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+@Entity
+@Table(name=&quot;produtos&quot;)
+public class Produto {
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable=false,length=120) private String nome;
+    @Column(length=500) private String descricao;
+    @Column(length=100) private String categoria;
+    @Column(nullable=false,precision=14,scale=2) private BigDecimal preco;
+    @Column(nullable=false) private Integer quantidade;
+    @Column(nullable=false) private Integer estoqueMinimo;
+<span class="fc" id="L16">    protected Produto() {}</span>
+<span class="fc" id="L17">    public Produto(ProdutoDTO dados) { atualizar(dados); }</span>
+    public void atualizar(ProdutoDTO dados) {
+<span class="fc" id="L19">        nome=dados.nome(); descricao=dados.descricao(); categoria=dados.categoria();</span>
+<span class="fc" id="L20">        preco=dados.preco(); quantidade=dados.quantidade(); estoqueMinimo=dados.estoqueMinimo();</span>
+<span class="fc" id="L21">    }</span>
+<span class="fc" id="L22">    public Long getId(){return id;}</span>
+<span class="fc" id="L23">    public String getNome(){return nome;}</span>
+<span class="fc" id="L24">    public String getDescricao(){return descricao;}</span>
+<span class="fc" id="L25">    public String getCategoria(){return categoria;}</span>
+<span class="fc" id="L26">    public BigDecimal getPreco(){return preco;}</span>
+<span class="fc" id="L27">    public Integer getQuantidade(){return quantidade;}</span>
+<span class="fc" id="L28">    public Integer getEstoqueMinimo(){return estoqueMinimo;}</span>
+<span class="fc" id="L29">    public void setQuantidade(Integer quantidade){this.quantidade=quantidade;}</span>
+    // Esgotado tem prioridade sobre estoque baixo.
+    public String getStatusEstoque(){
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if(quantidade==0) return &quot;ESGOTADO&quot;;</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        return quantidade&lt;=estoqueMinimo ? &quot;ESTOQUE_BAIXO&quot; : &quot;ADEQUADO&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

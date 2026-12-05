@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProdutoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">stock-facil</a> &gt; <a href="index.source.html" class="el_package">com.stockfacil.controller</a> &gt; <span class="el_source">ProdutoController.java</span></div><h1>ProdutoController.java</h1><pre class="source lang-java linenums">package com.stockfacil.controller;
+import com.stockfacil.dto.*;
+import com.stockfacil.model.Produto;
+import com.stockfacil.service.ProdutoService;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.*;
+import java.net.URI;
+import java.util.List;
+import io.swagger.v3.oas.annotations.tags.Tag;
+@RestController
+@RequestMapping(&quot;/produtos&quot;)
+@Tag(name=&quot;Produtos&quot;,description=&quot;Cadastro e movimentação de mercadorias&quot;)
+public class ProdutoController {
+    private final ProdutoService servico;
+<span class="fc" id="L16">    public ProdutoController(ProdutoService servico){this.servico=servico;}</span>
+    @PostMapping public ResponseEntity&lt;Produto&gt; cadastrar(@Valid @RequestBody ProdutoDTO dados){
+<span class="fc" id="L18">        Produto p=servico.cadastrar(dados); return ResponseEntity.created(URI.create(&quot;/produtos/&quot;+p.getId())).body(p);</span>
+    }
+<span class="fc" id="L20">    @GetMapping public List&lt;Produto&gt; listar(){return servico.listar();}</span>
+<span class="fc" id="L21">    @GetMapping(&quot;/{id}&quot;) public Produto consultar(@PathVariable Long id){return servico.consultar(id);}</span>
+<span class="fc" id="L22">    @PutMapping(&quot;/{id}&quot;) public Produto atualizar(@PathVariable Long id,@Valid @RequestBody ProdutoDTO dados){return servico.atualizar(id,dados);}</span>
+<span class="fc" id="L23">    @DeleteMapping(&quot;/{id}&quot;) @ResponseStatus(HttpStatus.NO_CONTENT) public void excluir(@PathVariable Long id){servico.excluir(id);}</span>
+<span class="fc" id="L24">    @PatchMapping(&quot;/{id}/entrada&quot;) public Produto entrada(@PathVariable Long id,@Valid @RequestBody MovimentacaoDTO dados){return servico.movimentar(id,dados.quantidade(),true);}</span>
+<span class="fc" id="L25">    @PatchMapping(&quot;/{id}/saida&quot;) public Produto saida(@PathVariable Long id,@Valid @RequestBody MovimentacaoDTO dados){return servico.movimentar(id,dados.quantidade(),false);}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
